@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDI — Power BI report on India's population by state</title>
+  <meta name="description" content="PDI is a Power BI Desktop report built from population.csv: 35 rows for India's states and union territories, with charts, cards, and a state slicer.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/PDI---PowerBI/">
+  <meta property="og:title" content="PDI">
+  <meta property="og:description" content="PDI is a Power BI Desktop report built from population.csv: 35 rows for India's states and union territories, with charts, cards, and a state slicer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/PDI---PowerBI/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">PDI</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Power BI · CSV</p>
+          <h1 id="content" tabindex="-1">PDI</h1>
+          <p class="tagline">A Desktop report that charts population, literacy, sex ratio, and rural versus urban shares for India's states and union territories.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Power BI Desktop</li>
+            <li>population.csv</li>
+            <li>.pbix</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/PDI---PowerBI">View on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="18" y="18" width="124" height="124" stroke="#e10600" stroke-width="3"/>
+            <path d="M36 118V56h18v62H36zm34 0V42h18v76H70zm34 0V70h18v48h-18z" fill="#ffffff"/>
+            <path d="M28 128h104" stroke="#a3a3a3" stroke-width="2"/>
+            <circle cx="128" cy="36" r="8" fill="#e10600"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Rows</dt>
+              <dd>35 in population.csv</dd>
+            </div>
+            <div>
+              <dt>Report page</dt>
+              <dd>one layout in the .pbix</dd>
+            </div>
+            <div>
+              <dt>Slicer</dt>
+              <dd>filter by State</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>PDI (Population Distribution of India) is a Power BI Desktop file, <code>Population_Distribution.pbix</code>, built on <code>population.csv</code>. The CSV has 35 data rows for Indian states and union territories, plus a header row.</p>
+          <p>The model table is named <code>population</code>. The report has a single page titled <code>POPULATION OF INDIA : DATASET ANALYSIS</code>, with a text box that reads <code>POPULATION OF INDIA : DATASET REPORT</code>.</p>
+          <p>A State slicer filters the page. Cards and charts update together when you pick a state. Screenshots of the home view and a few filtered states sit in <code>SnapShots/</code>.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Clustered bar</h3>
+            <p>Male and female counts by <code>State</code>, using <code>Sum(population.Males)</code> and <code>Sum(population.Females)</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Clustered column</h3>
+            <p>Area by state from <code>Sum(population.Area (km*km))</code>, labeled Area Distribution (in km) in the file.</p>
+          </article>
+          <article class="card">
+            <h3>Pie chart</h3>
+            <p>Shares of males and females from the same male and female sums. This is what the .pbix contains; the README still calls the pie a sex-ratio chart.</p>
+          </article>
+          <article class="card">
+            <h3>Donut chart</h3>
+            <p>Rural and urban population from <code>Sum(population.Rural Population)</code> and <code>Sum(population.Urban Population)</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Cards</h3>
+            <p>Population (sum), literacy rate (average of <code>Literacy Rate (%)</code>), sex ratio (sum), and a first-state card from <code>Min(population.State)</code>.</p>
+          </article>
+          <article class="card">
+            <h3>State slicer</h3>
+            <p>Values come from <code>population.State</code>. The field label in the file is Select State to View Specific Stats.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You open the .pbix on your own machine in Power BI Desktop. There is no hosted Power BI Service link in this repository, and no web app to deploy.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Classroom or portfolio demos</h3>
+            <p>Show how one CSV becomes a filtered report with bars, columns, pie, donut, cards, and a slicer.</p>
+          </article>
+          <article class="card">
+            <h3>State-level look-ups</h3>
+            <p>Pick a state in the slicer and read population, literacy, sex ratio, and rural versus urban totals for that row set.</p>
+          </article>
+          <article class="card">
+            <h3>Comparing area and headcount</h3>
+            <p>Use the area column chart beside the male and female bar chart when you want land area next to people counts.</p>
+          </article>
+          <article class="card">
+            <h3>Static reference shots</h3>
+            <p><code>SnapShots/home.jpg</code>, <code>karnataka.jpg</code>, <code>Andhra_Pradesh.jpg</code>, and <code>kerala.jpg</code> show the page with and without filters.</p>
+          </article>
+        </div>
+        <p class="prose">The CSV columns are Rank, State, Capital, Population, % of Total Population, Males, Females, Sex Ratio, Literacy Rate (%), Rural Population, Urban Population, Area (km*km), Density (1/km*km), and Decadal Growth (%).</p>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li><a href="https://powerbi.microsoft.com/desktop/">Power BI Desktop</a>, as listed in the README.</li>
+            <li>No language runtime, package manager, or environment variables. The repo has no <code>.env</code>, <code>requirements.txt</code>, or <code>package.json</code>.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-clone" aria-label="Copy clone commands">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-clone">git clone https://github.com/Siddhubn/PDI---PowerBI.git
+cd PDI---PowerBI</code></pre>
+        </div>
+        <p>The README also allows downloading the repository as a ZIP and extracting it locally.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Open the report</p>
+            <div class="copy">
+            <button type="button" class="copy-button" command="--copy" commandfor="cmd-open" aria-label="Copy path to open">
+              <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+            </button>
+            <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-open">Population_Distribution.pbix</code></pre>
+        </div>
+        <p>Open that file in Power BI Desktop. The source data file beside it is <code>population.csv</code>.</p>
+        <p>Then in the report:</p>
+        <ul class="route-list">
+          <li>Use the State slicer to narrow the page</li>
+          <li>Read the cards for population, literacy rate, and sex ratio</li>
+          <li>Compare the bar, column, pie, and donut visuals</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Power BI Desktop</strong>
+            <p>Report file <code>Population_Distribution.pbix</code>. Metadata in the file shows CreatedFromRelease <code>2024.08</code> and report format version <code>1.28</code>.</p>
+          </li>
+          <li>
+            <strong>population.csv</strong>
+            <p>Flat source with 14 columns and 35 state or union-territory rows. The model table name is <code>population</code>.</p>
+          </li>
+          <li>
+            <strong>Built-in visuals</strong>
+            <p>clusteredBarChart, clusteredColumnChart, pieChart, donutChart, card, slicer, and textbox on one page.</p>
+          </li>
+          <li>
+            <strong>Theme CY24SU08</strong>
+            <p>Base theme packaged under <code>Report/StaticResources/SharedResources/BaseThemes/</code> inside the .pbix.</p>
+          </li>
+          <li>
+            <strong>SnapShots/</strong>
+            <p>JPEG captures linked from the README: home, Karnataka, Andhra Pradesh, and Kerala.</p>
+          </li>
+          <li>
+            <strong>MIT License</strong>
+            <p><code>LICENSE</code> names Siddharth B N, copyright 2024.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already implied by the files and the README, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Fix the README pie-chart line. The .pbix pie uses male and female sums; sex ratio is a separate card, not the pie.</li>
+          <li>Align the README field table with <code>population.csv</code>. The table still shows Density as <code>(km * km)</code>; the CSV header is <code>Density (1/km*km)</code>.</li>
+          <li>Add visuals for columns that exist in the CSV but never appear in the report layout: <code>Rank</code>, <code>Capital</code>, <code>% of Total Population</code>, <code>Density (1/km*km)</code>, and <code>Decadal Growth (%)</code>.</li>
+          <li>Decide how the sex-ratio card should aggregate. The file uses <code>Sum(population.Sex Ratio)</code>, which adds ratios across selected rows.</li>
+          <li>Publish to Power BI Service only if you want a shareable report URL. None is recorded in the repo today, so this showcase omits Live Preview.</li>
+          <li>Extend <code>SnapShots/</code> or add a second report page if you document more than the four captures already linked in the README.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>
